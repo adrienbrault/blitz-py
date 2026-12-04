@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+
+### Fixed
+- **`<style>` blocks cascade in document order on a reused `Template`** ([#8](https://github.com/adrienbrault/blitz-py/issues/8)). The engine ordered a document's stylesheets by their elements' node ids, and `set_html` reuses the ids of the content it replaces, the last freed first. So on every other call a later `<style>` block lost to an earlier one of equal specificity, and the box and the painted pixels alternated between the two. Stylesheets now follow their elements' position in the document. Fresh renders were not affected. From the fork's `fix/stylesheet-document-order` branch ([adrienbrault/blitz#4](https://github.com/adrienbrault/blitz/pull/4)).
+
+### Changed
+- **Engine pin:** the fork's `blitz-py` branch @ `be69e95`, which is 0.8.0's `77db43e` plus `fix/stylesheet-document-order`. No upstream merge, so the engine's dependencies are unchanged.
+
 ## 0.8.0 — 2026-12-04
 
 ### Added
