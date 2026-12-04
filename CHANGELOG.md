@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.8.0 — 2026-12-04
 
 ### Added
 - **`--text-shrink`: text that fits its box.** With `:root { --text-shrink: 10px ellipsis; }`, a block whose unbreakable text (a `nowrap` line, a long word) is wider than its box lays that text out smaller, by one factor for the whole block, down to the minimum (a size, or a percentage of the block's font size); what still overflows at the minimum is cut with "…" (with `ellipsis`, whatever the box's `overflow`; without it, left to `text-overflow`). Letter and word spacing and absolute line heights scale with the text, and the block gets shorter. Text that can wrap wraps, and height is not fitted. A fitted flex or grid item shrinks with its container without `min-width: 0`. It is a custom property the engine reads, so it inherits and `none` opts a subtree out. Documents without it render byte-identically to 0.7.0 (the golden hashes don't move). From the fork's `text-shrink` branch ([adrienbrault/blitz#3](https://github.com/adrienbrault/blitz/pull/3)); see the README recipe. Known limitation: on a `Template`, changing only `--text-shrink` takes effect at the block's next relayout.
