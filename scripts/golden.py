@@ -40,6 +40,25 @@ GOLDENS = {
         240,
         1.0,
     ),
+    # --text-shrink: a 24px line fitted to its box (Inter's optical size
+    # follows the fitted size, so width is not proportional to it and the
+    # fit iterates), a 16px line stopped at its 10px minimum and cut with
+    # "…", and a dashboard value in a centred flex column.
+    "text_shrink": (
+        "<style>body{margin:0;background:#fff;color:#123;font-family:sans-serif}"
+        "div{white-space:nowrap;margin:4px 8px;--text-shrink:10px ellipsis}"
+        ".a{width:150px;font-size:24px;font-weight:600}"
+        ".b{width:100px;font-size:16px}"
+        ".c{display:flex;flex-direction:column;align-items:center;width:110px;height:60px;"
+        "margin:0 8px;background:#000;color:#fff}"
+        ".c div{font-size:40px;font-weight:700;line-height:.85;margin:auto}</style>"
+        "<body><div class='a'>Living room temperature</div>"
+        "<div class='b'>Kitchen humidity sensor battery</div>"
+        "<div class='c'><div>unavailable</div></div>",
+        240,
+        140,
+        2.0,
+    ),
     "animation_frame": (
         "<style>body{margin:0;background:#fff}"
         ".b{width:40px;height:40px;background:#e11;animation:m 2s linear infinite}"

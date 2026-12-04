@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.8.0 — 2026-12-04
+
+### Added
+- **`--text-shrink`: text that fits its box.** With `:root { --text-shrink: 10px ellipsis; }`, a block whose unbreakable text (a `nowrap` line, a long word) is wider than its box lays that text out smaller, by one factor for the whole block, down to the minimum (a size, or a percentage of the block's font size); what still overflows at the minimum is cut with "…" (with `ellipsis`, whatever the box's `overflow`; without it, left to `text-overflow`). Letter and word spacing and absolute line heights scale with the text, and the block gets shorter. Text that can wrap wraps, and height is not fitted. A fitted flex or grid item shrinks with its container without `min-width: 0`. It is a custom property the engine reads, so it inherits and `none` opts a subtree out. Documents without it render byte-identically to 0.7.0 (the golden hashes don't move). From the fork's `text-shrink` branch ([adrienbrault/blitz#3](https://github.com/adrienbrault/blitz/pull/3)); see the README recipe. Known limitation: on a `Template`, changing only `--text-shrink` takes effect at the block's next relayout.
+
+### Changed
+- **Engine pin:** the fork's `blitz-py` branch @ `77db43e`, which is 0.7.0's `d9099ef` plus `text-shrink`. No upstream merge, so the engine's dependencies are unchanged.
+
+### Fixed
+- `url` 2.5.9 (with `form_urlencoded` 1.2.3) for [RUSTSEC-2026-0592](https://rustsec.org/advisories/RUSTSEC-2026-0592), a stack overflow in `Url::origin()` on nested `blob:` URLs, published after 0.7.0.
+
 ## 0.7.0 — 2026-11-17
 
 ### Changed
