@@ -132,6 +132,21 @@ def test_widget_looks_right():
 
 **Device dashboards** (the original use case) — `Template` + `render_jpeg`/`render_gif` for sub-millisecond updates pushed to small displays.
 
+**Text that fits its box** — values whose length you don't control ("unavailable", a long friendly name) shrink to fit instead of running past the edge, with one CSS line:
+
+```css
+:root { --text-shrink: 10px ellipsis; }   /* shrink down to 10px, then cut with "…" */
+.legal { --text-shrink: none; }            /* opt a subtree out */
+```
+
+`--text-shrink: none | [<px> | <percentage>] ellipsis?` is a custom property the engine reads (browsers ignore it), so it inherits: set it once at `:root`.
+
+- **What fits:** a block whose unbreakable content (a `nowrap` line, a long word, a line of `pre`) is wider than its content box. Its text is laid out at a smaller size, with one factor for the whole block, so a value and its unit keep their proportions; letter and word spacing and absolute line heights scale too, and the block gets shorter with its text. Text that can wrap wraps as usual, and height never triggers anything.
+- **The minimum** is a size (`10px`) or a percentage of the block's own font size, and applies to that size: a smaller span (a unit at `0.5em`) can end below it.
+- **At the minimum,** `ellipsis` cuts what still overflows with "…" at the box edge, whatever the box's `overflow` and `text-overflow`. Without it, the rest is left to `text-overflow` (which needs `overflow: hidden`).
+- **Flex and grid items shrink with their container** without `min-width: 0`: a fitted item's min-content is its text at the minimum (zero with `ellipsis`). Max-content stays natural, so a box with room lets its text grow back.
+- Text that fits, and documents without the property, render byte-identically. On a `Template`, changing only `--text-shrink` (`set_style`) takes effect at the block's next relayout, such as a text change; fresh renders are not affected.
+
 ## API
 
 Six functions and a class, same keyword arguments:
@@ -274,7 +289,7 @@ Note on coverage: bundled Inter covers Latin scripts (plus Greek/Cyrillic). For 
 
 ### What's supported
 
-Modern CSS as implemented by Stylo/Taffy: flexbox, grid, gradients, border-radius, shadows, transforms, `calc()`, custom properties, media queries, SVG images, WOFF... No JavaScript and no network: resources come from `resources=`, `data:` URIs or opt-in `file://` URLs. CSS floats are not laid out (`float` boxes render as ordinary blocks; the engine's float layout is still opt-in upstream) — use flexbox or grid. Blitz itself is pre-1.0: capable but not pixel-perfect against browsers.
+Modern CSS as implemented by Stylo/Taffy: flexbox, grid, gradients, border-radius, shadows, transforms, `calc()`, custom properties, media queries, SVG images, WOFF... Beyond CSS: `--text-shrink` fits text to its box (see Recipes). No JavaScript and no network: resources come from `resources=`, `data:` URIs or opt-in `file://` URLs. CSS floats are not laid out (`float` boxes render as ordinary blocks; the engine's float layout is still opt-in upstream) — use flexbox or grid. Blitz itself is pre-1.0: capable but not pixel-perfect against browsers.
 
 ### Limits
 
