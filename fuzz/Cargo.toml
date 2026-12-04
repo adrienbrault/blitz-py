@@ -18,10 +18,10 @@ anyrender_vello_cpu = "0.19"
 
 # Same Blitz as the binding: the pinned fork commit (see ../Cargo.toml).
 [patch.crates-io]
-blitz-dom = { git = "https://github.com/adrienbrault/blitz", rev = "d9099efa6d0a85eb40a93c2881b6c0b92c98a50b" }
-blitz-html = { git = "https://github.com/adrienbrault/blitz", rev = "d9099efa6d0a85eb40a93c2881b6c0b92c98a50b" }
-blitz-paint = { git = "https://github.com/adrienbrault/blitz", rev = "d9099efa6d0a85eb40a93c2881b6c0b92c98a50b" }
-blitz-traits = { git = "https://github.com/adrienbrault/blitz", rev = "d9099efa6d0a85eb40a93c2881b6c0b92c98a50b" }
+blitz-dom = { git = "https://github.com/adrienbrault/blitz", rev = "77db43e4ad32ad317735d35f6499b49792090839" }
+blitz-html = { git = "https://github.com/adrienbrault/blitz", rev = "77db43e4ad32ad317735d35f6499b49792090839" }
+blitz-paint = { git = "https://github.com/adrienbrault/blitz", rev = "77db43e4ad32ad317735d35f6499b49792090839" }
+blitz-traits = { git = "https://github.com/adrienbrault/blitz", rev = "77db43e4ad32ad317735d35f6499b49792090839" }
 
 [[bin]]
 name = "render"
